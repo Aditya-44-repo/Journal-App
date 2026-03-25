@@ -3,10 +3,8 @@ package com.companyname.journalApp.controller;
 
 
 import com.companyname.journalApp.entity.JournalEntry;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.companyname.journalApp.entity.JournalEntry;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,15 +18,51 @@ import java.util.Map;
 public class JournalEntryController {
 
     private Map<Long, JournalEntry> journalEntries= new HashMap();
-    @GetMapping
+
+    //in journal url if use get i will come to this method
+    @GetMapping("/abc") // get gets the op runs the method from the server
 public ArrayList<JournalEntry> getAll(){
-     return new ArrayList<>(journalEntries.values());
+//        A Collection of values(no key) is returned
+//        It is not a List
+//        It does not guarantee ordering
+//        Takes all values from the Map
+//        Copies them into a new ArrayList
+        return new ArrayList<>(journalEntries.values()); //Type Conversion
+}
+    //in journal url if use post i will come to this method
+
+    // the content i write in the body will be taken by this body json file
+    @PostMapping
+    public boolean createEntry(@RequestBody JournalEntry myEntry){
+//        If the key does not exist → entry is added
+//        If the key already exists → old value is replaced
+    journalEntries.put(myEntry.getId(), myEntry);
+    return true;
+}
+@GetMapping("id/{myId}")
+    public JournalEntry getJournalEntryById(@PathVariable Long myId){
+//    Looks up the value using the key myId
+//    Returns:
+//    JournalEntry if key exists
+//    null if key does not exist
+        return journalEntries.get(myId);
 }
 
-@PostMapping
-    public  void createEntry(){
+    @DeleteMapping ("id/{myId}")
+    public JournalEntry deleteJournalEntryById(@PathVariable Long myId){
+//        Finds the entry with key myId
+//        Removes it from the map
+//        Returns the removed value
+        return journalEntries.remove(myId);
+    }
 
-}
+    @PutMapping("id/{myId}")
+    public JournalEntry updateJourneyById(@PathVariable Long id,@RequestBody JournalEntry myEntry){
+//        If key exists → replaces old value
+//        Returns the previous value
+//        If key does not exist → acts like insert
+        return journalEntries.put(id, myEntry);
+    }
 }
 
 

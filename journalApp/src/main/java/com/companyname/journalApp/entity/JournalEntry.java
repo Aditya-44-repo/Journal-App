@@ -30,3 +30,6 @@ public class JournalEntry {
         this.id = id;
     }
 }
+//object of this class will have key value pair of the variables(key) value given when created instance
+// also all the methods this class posses is also called from this class
+// class is also a datatype whose variable which will have objects(key and vaulue) all the variables present in this class
